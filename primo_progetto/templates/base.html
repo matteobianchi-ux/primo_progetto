@@ -69,6 +69,7 @@
           News
         </a>
         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <a class="dropdown-item" href="{% url 'news:index'%}">Index</a>
           <a class="dropdown-item" href="{% url 'news:homeview'%}">Homepage</a>
           <a class="dropdown-item" href="{% url 'news:articolo_detail' 2%}">Articolo</a>
           <a class="dropdown-item" href="{% url 'news:lista_articoli'%}">Lista articoli</a>

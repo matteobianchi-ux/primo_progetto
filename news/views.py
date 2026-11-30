@@ -51,6 +51,9 @@ def home(request):
 
 #La principale differenza sta nel fatto che il secondo crea delle liste, mentre il terzo utilizza il context
 
+def index(request):
+    return render(request, "prima_app/index.html")
+
 def ArticoloDetailView(request, pk):
     #articolo=Articolo.objects.get(pk=pk)
     articolo = get_object_or_404(Articolo, pk=pk)
@@ -64,32 +67,38 @@ def listaArticoli(request, pk):
     }
     return render(request, 'news/lista_articoli.html', context)
 
-from django.shortcuts import render, get_object_or_404
-from .models import Articolo, Giornalista
-
 def listaArticoli(request, pk=None):
     # Controlliamo se è stato passato l'ID del giornalista nell'URL
     if pk is None:
         # Se pk è None, recuperiamo tutti gli articoli presenti nel database
         articoli=Articolo.objects.all()
         titolo_pagina="Tutti gli articoli"
+        giornalista_selezionato=None
     else:
         # Se pk è stato passato, filtriamo gli articoli selezionando solo quelli
         # in cui il campo 'giornalista' corrisponde alla primary key ricevuta.
-        giornalista=get_object_or_404(Giornalista, pk=pk)
-        articoli=Articolo.objects.filter(giornalista=giornalista)
+        giornalista_selezionato=get_object_or_404(Giornalista, pk=pk)
+        articoli=Articolo.objects.filter(giornalista=giornalista_selezionato)
         titolo_pagina="Articoli di un giornalista"
 
     # Dizionario 'context' da passare al template HTML
     context={
         'articoli':articoli,
         'titolo_pagina':titolo_pagina,
+        'giornalista_selezionato':giornalista_selezionato,
     }
     return render(request, 'news/lista_articoli.html', context)
 
-def giornalistaDetail(request):
-
+def giornalistaDetailView(request, pk):
+    giornalista=get_object_or_404(Giornalista, pk=pk)
+    articoli=Articolo.objects.filter(giornalista=giornalista)
+    context={
+        'giornalista': giornalista,
+        'articoli': articoli,
+    }
+    return render(request, 'giornalista_detail.html', context)
     
+
 def queryBase(request):
     #1. Tutti gli articoli scritti da giornalisti di un certo cognome:
     articoli_cognome=Articolo.objects.filter(giornalista__cognome='Rossi')
