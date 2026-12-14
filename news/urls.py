@@ -4,7 +4,7 @@ app_name='news'
 
 urlpatterns=[
     path('', home, name="homeview"),
-    path('index_news', index, name='index'),
+    path('index', index, name='index'),
     path("articolo/<int:pk>", ArticoloDetailView, name="articolo_detail"),
     path('lista_articoli/', listaArticoli, name='lista_articoli'),
     path('lista_articoli/<int:pk>', listaArticoli, name='lista_articoli_giornalista'),

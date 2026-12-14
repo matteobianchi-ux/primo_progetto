@@ -1,9 +1,19 @@
 {% extends 'base.html' %}
-
 {% block title %}
-    {{ block.super }} | PARI
+    {{ block.super }} Numeri Pari
 {% endblock title %}
 
 {% block content %}
+    <h3>Lista di 30 numeri casuali:</h3>
+    <ul>
+        {% for voto in voti %}
+            <li>{{ voto }}</li>
+        {% endfor %}
+    </ul>
 
+    {% if pari >= 15 %}
+        <p style="color: green;"><b>Numeri pari presenti: {{ pari }}</b></p>
+    {% else %}
+        <p style="color: red;"><b>Numeri pari presenti: {{ pari }}</b></p>
+    {% endif %}
 {% endblock content %}

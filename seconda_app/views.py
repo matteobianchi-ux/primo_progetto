@@ -1,6 +1,10 @@
 from django.shortcuts import render
 import datetime
 # Create your views here.
+
+def index(request):
+    return render(request, "seconda_app/index.html")
+
 def es_if(request):
     #https://www.decodejava.com/django-template-if-tag.htm
     #Creating a dictionary of key-value pairs

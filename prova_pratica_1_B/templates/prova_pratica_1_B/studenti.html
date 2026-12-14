@@ -1,9 +1,29 @@
 {% extends 'base.html' %}
-
 {% block title %}
-    {{ block.super }} | STUDENTI
+    {{ block.super }} | Studenti
 {% endblock title %}
 
 {% block content %}
-
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Studente</th>
+                <th>Presenza</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for studente, presenza in studenti.items %}
+                <tr>
+                    <td>{{ studente }}</td>
+                    <td>
+                        {% if presenza %}
+                            Presente
+                        {% else %}
+                            Assente
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 {% endblock content %}

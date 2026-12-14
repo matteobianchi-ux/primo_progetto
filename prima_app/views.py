@@ -19,3 +19,6 @@ def variabili(request):
 
 def index(request):
     return render(request, "prima_app/index.html")
+
+def index_root(request):
+    return render(request, "index_root.html")

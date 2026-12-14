@@ -52,7 +52,7 @@ def home(request):
 #La principale differenza sta nel fatto che il secondo crea delle liste, mentre il terzo utilizza il context
 
 def index(request):
-    return render(request, "prima_app/index.html")
+    return render(request, "news/index.html")
 
 def ArticoloDetailView(request, pk):
     #articolo=Articolo.objects.get(pk=pk)
